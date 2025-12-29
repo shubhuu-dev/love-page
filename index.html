@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        :root {
+            --bg-color: #0b010b;
+            --primary-pink: #ff4d94;
+            --dark-pink: #4b1632;
+            --text-white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        /* --- Sections --- */
+        .section { display: none; animation: fadeIn 0.8s ease-in-out; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- UI Elements --- */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-pink);
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 10px; color: var(--primary-pink); }
+
+        .btn {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            background: var(--dark-pink);
+            height: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-pink);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        /* --- Heart List --- */
+        .list-item {
+            background: var(--dark-pink);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .list-item:hover { border-color: var(--primary-pink); }
+
+        .hidden-text { display: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step1" class="section active">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYxcG5xcHExbmZ6NXAyc3B6eGZ6NXAyc3B6eGZ6NXAyc3B6eGZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/26hpKz7852S02q8uM/giphy.gif" class="avatar" alt="Cute">
+            <h1>Hey Beautiful</h1>
+            <p>Do you even know how cute you are?</p>
+            <button class="btn" onclick="nextStep(2)">Open My Heart ❤️</button>
+        </div>
+
+        <div id="step2" class="section">
+            <h2 id="status">Measuring your cuteness...</h2>
+            <div class="progress-container">
+                <div id="bar" class="progress-bar"></div>
+            </div>
+            <h1 id="percentage">0%</h1>
+            <p id="warning" style="color: yellow; display:none;">⚠️ WARNING: TOO CUTE TO HANDLE</p>
+        </div>
+
+        <div id="step3" class="section">
+            <div style="font-size: 40px;">💖</div>
+            <h2>Just for you</h2>
+            <p>Tap each one to reveal</p>
+            <div class="list-item" onclick="reveal(this)">❤️ <span class="hidden-text">You look adorable</span></div>
+            <div class="list-item" onclick="reveal(this)">❤️ <span class="hidden-text">You have the sweetest vibe</span></div>
+            <div class="list-item" onclick="reveal(this)">❤️ <span class="hidden-text">You make things feel lighter</span></div>
+            <button class="btn" onclick="nextStep(4)">See more →</button>
+        </div>
+
+        <div id="step4" class="section">
+            <div style="background: #ffecf2; color: #4b1632; padding: 20px; border-radius: 15px; text-align: left;">
+                <p>I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
+                <p>You'll always be special to me. ✨</p>
+            </div>
+            <button class="btn" onclick="location.reload()">Send Love Back</button>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            if(step === 2) {
+                startLoading();
+            }
+        }
+
+        function startLoading() {
+            let width = 0;
+            let bar = document.getElementById('bar');
+            let percentText = document.getElementById('percentage');
+            let interval = setInterval(() => {
+                if (width >= 120) {
+                    clearInterval(interval);
+                    document.getElementById('warning').style.display = 'block';
+                    setTimeout(() => nextStep(3), 2000);
+                } else {
+                    width++;
+                    bar.style.width = (width > 100 ? 100 : width) + '%';
+                    percentText.innerText = width + '%';
+                }
+            }, 30);
+        }
+
+        function reveal(el) {
+            el.querySelector('.hidden-text').style.display = 'inline';
+            el.style.background = '#ff4d94';
+        }
+    </script>
+</body>
+  </html>
